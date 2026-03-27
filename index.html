@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio de Projetos</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* cabeçalho */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+            color: white;
+        }
+
+        /* grade de projetos */
+        .projetos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        /* card */
+        .card-projeto {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card-projeto:hover {
+            transform: translateY(-4px);
+        }
+
+        .card-header {
+            padding: 1.5rem 1.5rem 1rem;
+        }
+
+        .icone {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 0.3rem;
+        }
+
+        .aula {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            background: #f0f0f0;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .card-body {
+            padding: 0 1.5rem 1rem;
+            color: #555;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .card-footer {
+            padding: 1rem 1.5rem 1.5rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .link-texto {
+            color: #667eea;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        /* cores das bordas */
+        .card-pesquisa-php .card-header { border-left: 4px solid #e74c3c; }
+        .card-infinity-1 .card-header { border-left: 4px solid #3498db; }
+        .card-infinity-2 .card-header { border-left: 4px solid #2ecc71; }
+        .card-todo .card-header { border-left: 4px solid #f39c12; }
+        .card-http .card-header { border-left: 4px solid #9b59b6; }
+
+        /* rodapé */
+        .info-section {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .info-section p {
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-section small {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.8rem;
+        }
+
+        /* botão voltar ao topo */
+        .btn-topo {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            font-weight: bold;
+        }
+
+        .btn-topo:hover {
+            background: #f0f0f0;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .projetos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Meu Portfólio de Projetos</h1>
+            <p>Desenvolvimentos acadêmicos em Desenvolvimento Web</p>
+            <div class="badge">5 projetos • Tecnologias: PHP, HTML, CSS, JavaScript, HTTP</div>
+        </div>
+
+        <div class="projetos-grid">
+            <!-- Link 1: Pesquisa PHP - Aula 7 -->
+            <a href="https://www.canva.com/design/DAHCiqdy1EM/5Rb4SgA5P0oAPBk_AuYwFA/edit?utm_content=DAHCiqdy1EM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="card-projeto card-pesquisa-php">
+                <div class="card-header">
+                    <div class="icone">🔍</div>
+                    <h2>Pesquisa PHP</h2>
+                </div>
+                <div class="card-body">
+                    <p>Apresentação e pesquisa aprofundada sobre a linguagem PHP, suas funcionalidades e aplicações no desenvolvimento web backend.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="link-texto">Acessar pesquisa →</span>
+                    <span>📄 Canva</span>
+                </div>
+            </a>
+
+            <!-- Link 2: Hospedagem PHP InfinityFree 1 - Aula 12 -->
+            <a href="#" 
+               id="linkInfinity1"
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="card-projeto card-infinity-1">
+                <div class="card-header">
+                    <div class="icone">🌍</div>
+                    <h2>Hospedagem PHP #1</h2>
+                </div>
+                <div class="card-body">
+                    <p>Primeiro projeto hospedado no InfinityFree. Site com PHP feito para avaliação de bebidas.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="link-texto" id="linkInfinity1Texto">Link pendente</span>
+                    <span>🌐 InfinityFree</span>
+                </div>
+            </a>
+
+            <!-- Link 3: Hospedagem PHP InfinityFree 2 - Aula 12 -->
+            <a href="#" 
+               id="linkInfinity2"
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="card-projeto card-infinity-2">
+                <div class="card-header">
+                    <div class="icone">🌍</div>
+                    <h2>Hospedagem PHP #2</h2>
+                </div>
+                <div class="card-body">
+                    <p>Segundo projeto hospedado na plataforma InfinityFree, uma página feita para avaliar bebidas.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="link-texto" id="linkInfinity2Texto">Link pendente</span>
+                    <span>🌐 InfinityFree</span>
+                </div>
+            </a>
+
+            <!-- Link 4: Lista de Tarefas (TO DO) - Aula 16 (GitHub Pages) -->
+            <a href="https://mariallopes9-collab.github.io/Kanban/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="card-projeto card-todo">
+                <div class="card-header">
+                    <div class="icone">📋</div>
+                    <h2>Lista de Tarefas (TO DO)</h2>
+                </div>
+                <div class="card-body">
+                    <p>Aplicação interativa de gerenciamento de tarefas com Kanban. Permite adicionar, mover e excluir cards.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="link-texto">Acessar projeto →</span>
+                    <span>📌 Kanban</span>
+                </div>
+            </a>
+
+            <!-- Link 5: Pesquisa Requisições HTTP - Aula 15 -->
+            <a href="https://drive.google.com/file/d/1gXVFipzBgM5kPTTk9lQA_TQFaVdcfCNF/view" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="card-projeto card-http">
+                <div class="card-header">
+                    <div class="icone">💻</div>
+                    <h2>Requisições HTTP</h2>
+                </div>
+                <div class="card-body">
+                    <p>Documento detalhado sobre protocolo HTTP, métodos (GET, POST, PUT, DELETE).</p>
+                </div>
+                <div class="card-footer">
+                    <span class="link-texto">Visualizar pesquisa →</span>
+                    <span>📁 Google Drive</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="info-section">
+            <p>Todos os projetos foram desenvolvidos durante as aulas da disciplina de Desenvolvimento Web</p>
+            <small>Clique em qualquer card para acessar o conteúdo correspondente</small>
+        </div>
+    </div>
+
+    <a href="#" class="btn-topo" title="Voltar ao topo">↑</a>
+
+    <script>
+        // Os links do InfinityFree não foram fornecidos, então deixamos como pendentes
+        // Caso queira adicionar os links, basta substituir os '#' pelos links reais
+        
+        const linkInfinity1 = document.getElementById('linkInfinity1');
+        const linkInfinity2 = document.getElementById('linkInfinity2');
+        const textoLink1 = document.getElementById('linkInfinity1Texto');
+        const textoLink2 = document.getElementById('linkInfinity2Texto');
+        
+        // Se quiser adicionar os links diretamente aqui, descomente as linhas abaixo e cole os links
+        // const urlInfinity1 = "https://seudominio.infinityfreeapp.com";
+        // const urlInfinity2 = "https://outrodominio.infinityfreeapp.com";
+        
+        // Exemplo de como adicionar (substitua pelos links reais quando tiver):
+        // const urlInfinity1 = "";
+        // const urlInfinity2 = "";
+        
+        // Por enquanto, mantém como pendente
+        const urlInfinity1 = "https://malu.great-site.net/bebidas/index.php";
+        const urlInfinity2 = "";
+        
+        if (urlInfinity1 && urlInfinity1 !== "") {
+            linkInfinity1.href = urlInfinity1;
+            textoLink1.textContent = "Acessar projeto →";
+        } else {
+            linkInfinity1.href = "#";
+            textoLink1.textContent = "Link pendente";
+            // Impede que o link seja clicado quando está pendente
+            linkInfinity1.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert("Link do projeto InfinityFree #1 ainda não foi configurado.");
+            });
+        }
+        
+        if (urlInfinity2 && urlInfinity2 !== "") {
+            linkInfinity2.href = urlInfinity2;
+            textoLink2.textContent = "Acessar projeto →";
+        } else {
+            linkInfinity2.href = "#";
+            textoLink2.textContent = "Link pendente";
+            linkInfinity2.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert("Link do projeto InfinityFree #2 ainda não foi configurado.");
+            });
+        }
+        
+        // Botão voltar ao topo
+        document.querySelector('.btn-topo').addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
